@@ -9,4 +9,5 @@ version: "0.1.0"
 date-released: 2026-12-22
 type: report
 license: MIT
-# Add the DOI and repository URL after publishing.
+doi: 10.5281/zenodo.25516875
+# Add the repository URL after publishing.
