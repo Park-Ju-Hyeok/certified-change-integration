@@ -1,0 +1,13 @@
+n=2 general [0.3006230, 0.3973697]  closed form [0.3006231, 0.3973697]
+n=1 N=12 panelwise=5.074e-02 global=5.074e-02 contains_exact=True
+n=1 N=24 panelwise=1.315e-02 global=1.315e-02 contains_exact=True
+n=2 N=12 panelwise=8.459e-03 global=6.049e-03 contains_exact=True
+n=2 N=24 panelwise=1.113e-03 global=7.647e-04 contains_exact=True
+n=3 N=12 panelwise=2.157e-03 global=8.054e-04 contains_exact=True
+n=3 N=24 panelwise=1.398e-04 global=4.908e-05 contains_exact=True
+n=4 N=12 panelwise=6.123e-04 global=3.444e-04 contains_exact=True
+n=4 N=24 panelwise=2.139e-05 global=1.210e-05 contains_exact=True
+
+real	0m4.264s
+user	0m3.659s
+sys	0m0.584s
