@@ -19,6 +19,6 @@ spike     eps=1e-10 slope     evals=  16062 err=2.39e-11 bound=1.00e-10 ok=True
 spike     eps=1e-10 curvature evals=   1305 err=4.85e-13 bound=9.96e-11 ok=True
 spike     quad      evals=     63 err=1.77e-03 estimate=7.71e-73
 
-real	0m5.314s
-user	0m5.111s
-sys	0m0.103s
+real	0m4.044s
+user	0m3.751s
+sys	0m0.063s

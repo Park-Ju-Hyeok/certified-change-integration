@@ -23,6 +23,8 @@ If the certificate is false, the guarantee is void. The work started under the w
 | Adaptive bisection | halves the width; stops with fewer than C·L²/ε intervals [A] |
 | Worst case | no method beats the midpoint rule on a whole Hölder class [Known] |
 | Distance from a speed log | exact range in linear time [A] |
+| Speed log + position fixes (1-D) | exact range as a finite convex program [A]; not in the paper yet |
+| Speed + heading log (2-D) | polygon containing the position [N]; not in the paper yet |
 
 ## Evaluations needed for half-width 1e-10 on [0,1]
 
@@ -58,10 +60,20 @@ code/ucc_curvature.py        curvature-certified adaptive integration
 code/ucc_general.py          global order-n enclosure
 code/ucc_distance.py         distance range from a speed log (command-line tool)
 code/ucc_tests.py            tests
+code/ucc_fusion.py           speed log + position fixes (docs/progress_addendum_4_fusion.md; not yet in the paper)
+code/test_fusion.py          tests for the fusion solver
+code/ucc_planar.py           planar dead reckoning (docs/progress_addendum_5_planar.md; not yet in the paper)
+code/stress_sim.py           stress simulator (docs/progress_addendum_6_stress.md)
+code/analyze_gyro.py         stationary gyroscope analysis (docs/progress_addendum_7_phone_gyro.md)
+code/heading_error.py         gyro attitude error cone (docs/progress_addendum_8_rotation_2d.md)
+code/ucc_spatial.py           3-D enclosure (docs/progress_addendum_9_spatial.md)
+code/exp_real_attitude.py     attitude check on real gyro recordings (docs/progress_addendum_10_real_rotation.md)
+code/ucc_fusion3d.py         3-D fusion with position and attitude fixes (docs/progress_addendum_11_fusion3d.md)
+code/exp_motion.py           free-motion phone recordings (docs/progress_addendum_12_free_motion.md)
 code/exp_*.py                scripts for the tables in the paper
 docs/                        research notes, including dead ends and corrections
 logs/                        run logs and environment
-run_all.sh                   re-run tests and experiments (under 2 minutes on the machine used)
+run_all.sh                   re-run tests and experiments (about 6 minutes on the machine used)
 ```
 
 ## Reproduce

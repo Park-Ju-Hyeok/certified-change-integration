@@ -5,6 +5,6 @@ contradictory data rejected: OK
 distance enclosure vs LP, max difference: 0.0007 m
 ALL TESTS PASSED
 
-real	0m32.887s
-user	0m30.427s
-sys	0m1.029s
+real	0m23.390s
+user	0m21.708s
+sys	0m0.814s

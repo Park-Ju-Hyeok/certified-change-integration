@@ -1,0 +1,4 @@
+2-D  60s violations=0/640 median_area=18330 m2 final_cone=6.5 deg
+2-D 300s violations=0/640 median_area=8234072 m2 final_cone=37.8 deg
+3-D  60s violations=0/2520 median_volume box=1.94e+07 polytope=9.09e+06 m3 box/polytope=2.04 final_cone=10.7 deg
+3-D 300s violations=0/2520 median_volume box=7.78e+10 polytope=3.85e+10 m3 box/polytope=1.92 final_cone=55.4 deg

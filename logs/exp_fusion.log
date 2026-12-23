@@ -1,0 +1,16 @@
+position half-width at t=330 s (middle of a gap when fixes are every 60 s)
+fix period=Nones exact=  439.9m fast=  439.9m outside=0/10
+fix period=  60s exact=   42.1m fast=   42.1m outside=0/10
+fix period=  20s exact=   17.3m fast=   17.3m outside=0/10
+faulty fix at t=300 s (fix period 60 s): fraction of trips flagged by the fast check
+offset=  20m flagged=0/100
+offset=  50m flagged=0/100
+offset= 100m flagged=100/100
+offset= 200m flagged=100/100
+speed dropout from t=301 s to 359 s (fixes every 60 s), position half-width at t=330 s
+exact=  440.8m fast=  503.2m largest_fast_minus_exact=93.5m outside=0/10
+run time, 600 nodes: fast (all nodes) 5 ms, exact (one node) 1.32 s
+
+real	0m52.659s
+user	0m51.958s
+sys	0m0.320s

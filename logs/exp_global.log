@@ -8,6 +8,6 @@ n=3 N=24 panelwise=1.398e-04 global=4.908e-05 contains_exact=True
 n=4 N=12 panelwise=6.123e-04 global=3.444e-04 contains_exact=True
 n=4 N=24 panelwise=2.139e-05 global=1.210e-05 contains_exact=True
 
-real	0m4.264s
-user	0m3.659s
-sys	0m0.584s
+real	0m3.472s
+user	0m2.758s
+sys	0m0.520s
