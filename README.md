@@ -1,11 +1,11 @@
 # Certified Integration from Finite Changes and Derivative Bounds
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25571615.svg)](https://doi.org/10.5281/zenodo.25571615)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25601331.svg)](https://doi.org/10.5281/zenodo.25601331)
 
 *Guaranteed integral enclosures from function samples and derivative certificates, with a speed-log distance tool.*
 
 **Author:** Park JuHyeok ([ORCID 0009-0003-7180-273X](https://orcid.org/0009-0003-7180-273X))  
-**Status:** working draft · first version 2026-12-22 · not peer reviewed  
+**Status:** working draft · v1.0.0 (2026-12-24) · first version 2026-12-22 · not peer reviewed  
 **Paper:** [`paper/main.pdf`](paper/main.pdf) (source: [`paper/main.tex`](paper/main.tex))
 
 ## Abstract
@@ -117,11 +117,11 @@ python3 code/cci_distance.py log.csv --brake 8 --accel 3 --vmax 40 --err 0.3
 
 ## Citation
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25571615.svg)](https://doi.org/10.5281/zenodo.25571615)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25601331.svg)](https://doi.org/10.5281/zenodo.25601331)
 
 See also [`CITATION.cff`](CITATION.cff):
 
-> Park JuHyeok. *Certified Integration from Finite Changes and Derivative Bounds* (v0.1.0, working draft). 2026. https://doi.org/10.5281/zenodo.25571615
+> Park JuHyeok. *Certified Integration from Finite Changes and Derivative Bounds* (v1.0.0, working draft). 2026. https://doi.org/10.5281/zenodo.25601331
 
 ## AI-assistance statement
 
