@@ -1,9 +1,0 @@
-interval= 0.1s half_width=   218m distance= 10409m centre_err=0.007% trapezoid_err=0.008% outside=0
-interval= 0.5s half_width=   487m distance= 10409m centre_err=0.017% trapezoid_err=0.017% outside=0
-interval=   1s half_width=   800m distance= 10409m centre_err=0.028% trapezoid_err=0.028% outside=0
-interval=   5s half_width=  3302m distance= 10409m centre_err=0.771% trapezoid_err=0.482% outside=0
-interval=  10s half_width=  6050m distance= 10409m centre_err=3.591% trapezoid_err=1.153% outside=0
-
-real	0m10.532s
-user	0m10.211s
-sys	0m0.039s
