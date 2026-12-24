@@ -1,0 +1,10 @@
+slope-certified adaptive: 0 violations in 200 cases
+curvature-certified adaptive: 0 violations in 200 cases
+global order-n enclosure: 0 violations in 200 cases
+contradictory data rejected: OK
+distance enclosure vs LP, max difference: 0.0007 m
+ALL TESTS PASSED
+
+real	0m23.390s
+user	0m21.708s
+sys	0m0.814s

@@ -1,0 +1,23 @@
+observed peak turn rate (deg/s): 8.9
+observed peak specific force (m/s2): 10.3
+observed peak GPS speed (m/s): 18.0
+observed peak speed-up (m/s2): 0.2
+observed peak slow-down (m/s2): 0.2
+duration 199 s, GPS points 200, offered every 5 s: 39
+gate: used 39, outside 0, conflict 0, fake 0, reset 0
+held-out GPS points inside: 100.0% strict, 100.0% allowing their own error (160 points)
+median enclosure area just before a fix: 21832 m2
+observed peak turn rate (deg/s): 17.5
+observed peak specific force (m/s2): 10.0
+observed peak GPS speed (m/s): 1.6
+observed peak speed-up (m/s2): 0.0
+observed peak slow-down (m/s2): 0.0
+duration 199 s, GPS points 200, offered every 10 s: 19
+gate: used 19, outside 0, conflict 0, fake 0, reset 0
+held-out GPS points inside: 100.0% strict, 100.0% allowing their own error (180 points)
+median enclosure area just before a fix: 10055 m2
+observed peak turn rate (deg/s): 0.0
+observed peak specific force (m/s2): 10.6
+duration 40 s, final height between -12.9 and 51.1 m
+barometer change 19.1 m; inside band (+-1 m) 100.0% of samples
+sensor logger tests passed

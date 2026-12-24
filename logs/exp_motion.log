@@ -1,0 +1,4 @@
+throw        peak_rate=1958 deg/s peak_axis=1954 peak_accel=93 m/s2 tilt_error=2.50 deg cone=33.4 deg velocity_residual=2.5 m/s
+walk_square  peak_rate=156 deg/s peak_axis=155 peak_accel=27 m/s2 tilt_error=0.91 deg cone=9.5 deg velocity_residual=2.6 m/s
+shake        peak_rate=855 deg/s peak_axis=687 peak_accel=59 m/s2 tilt_error=2.73 deg cone=16.1 deg velocity_residual=2.7 m/s
+walk_square closure gap = 10.0% of path length (assumes constant speed)

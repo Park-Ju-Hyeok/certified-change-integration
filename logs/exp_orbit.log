@@ -1,0 +1,5 @@
+period 5554 s; CW tube violations 0/1401120; straight-line model violations 402631
+t=   555 s volume=1.46e+05 m3 approx extent x,y,z=[71. 60. 42.] m
+t=  1388 s volume=1.48e+06 m3 approx extent x,y,z=[227. 219.  62.] m
+t=  2777 s volume=1.32e+07 m3 approx extent x,y,z=[ 461. 1141.   73.] m
+t=  5554 s volume=1.07e+08 m3 approx extent x,y,z=[ 379. 3104.  125.] m

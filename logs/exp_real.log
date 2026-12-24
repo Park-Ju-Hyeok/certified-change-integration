@@ -1,0 +1,29 @@
+== car
+q=0 fix every  5 s: inside  99.6%, area      2392 m2 | without gyro  99.6%,     16310 m2 | ratio 6.82
+q=0 fix every 10 s: inside  99.6%, area     15005 m2 | without gyro  99.6%,    144585 m2 | ratio 9.64
+q=0 fix every 30 s: inside  99.7%, area    523310 m2 | without gyro  99.7%,   4893104 m2 | ratio 9.35
+q=1 fix every  5 s: inside  99.6%, area      8429 m2 | without gyro  99.6%,     57375 m2 | ratio 6.81
+q=1 fix every 10 s: inside  99.6%, area     64059 m2 | without gyro  99.6%,    524374 m2 | ratio 8.19
+q=1 fix every 30 s: inside  99.7%, area   8134797 m2 | without gyro  99.7%,  18836742 m2 | ratio 2.32
+faulty 10% q=0: runs with any held-out point outside 9/20 (below 99%), mean inside 97.5%, median area 2482 m2, alarms 1/20
+faulty 10% q=1: runs with any held-out point outside 2/20 (below 99%), mean inside 99.5%, median area 8721 m2, alarms 0/20
+faulty 30% q=0: runs with any held-out point outside 19/20 (below 99%), mean inside 91.6%, median area 3010 m2, alarms 6/20
+faulty 30% q=1: runs with any held-out point outside 2/20 (below 99%), mean inside 99.2%, median area 15380 m2, alarms 1/20
+== walk
+q=0 fix every  5 s: inside 100.0%, area      1555 m2 | without gyro 100.0%,      2479 m2 | ratio 1.59
+q=0 fix every 10 s: inside 100.0%, area      4057 m2 | without gyro 100.0%,      7092 m2 | ratio 1.75
+q=0 fix every 30 s: inside 100.0%, area     27993 m2 | without gyro 100.0%,     51263 m2 | ratio 1.83
+q=1 fix every  5 s: inside 100.0%, area      3912 m2 | without gyro 100.0%,      6972 m2 | ratio 1.78
+q=1 fix every 10 s: inside 100.0%, area     12291 m2 | without gyro 100.0%,     23532 m2 | ratio 1.91
+q=1 fix every 30 s: inside 100.0%, area    103377 m2 | without gyro 100.0%,    191245 m2 | ratio 1.85
+faulty 10% q=0: runs with any held-out point outside 7/20 (below 99%), mean inside 98.2%, median area 4068 m2, alarms 0/20
+faulty 10% q=1: runs with any held-out point outside 0/20 (below 99%), mean inside 100.0%, median area 12496 m2, alarms 0/20
+faulty 30% q=0: runs with any held-out point outside 15/20 (below 99%), mean inside 93.5%, median area 4183 m2, alarms 0/20
+faulty 30% q=1: runs with any held-out point outside 0/20 (below 99%), mean inside 100.0%, median area 23291 m2, alarms 0/20
+== elevator
+ride 10-23 s, acc_err 0.08: accelerometer  -19.6 ..  -12.0 m, barometer  -16.1 m, inside True
+ride 10-23 s, acc_err 0.2: accelerometer  -25.5 ..   -6.1 m, barometer  -16.1 m, inside True
+ride 34-47 s, acc_err 0.08: accelerometer  -16.4 ..  -10.1 m, barometer  -13.3 m, inside True
+ride 34-47 s, acc_err 0.2: accelerometer  -21.2 ..   -5.3 m, barometer  -13.3 m, inside True
+ride 57-79 s, acc_err 0.08: accelerometer   19.7 ..   38.3 m, barometer   29.3 m, inside True
+ride 57-79 s, acc_err 0.2: accelerometer    5.5 ..   52.4 m, barometer   29.3 m, inside True

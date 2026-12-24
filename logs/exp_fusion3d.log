@@ -1,0 +1,9 @@
+none      violations=0/7562520 median_volume=3.85e+10 m3 reduction median=1.0 min=1.0 max=1.0 final_cone~55.4 deg
+position  violations=0/7562520 median_volume=3.67e+08 m3 reduction median=185.2 min=30.4 max=1601.6 final_cone~55.4 deg
+attitude  violations=0/7562520 median_volume=4.27e+08 m3 reduction median=102.3 min=42.5 max=167.7 final_cone~7.8 deg
+both      violations=0/7562520 median_volume=1.16e+06 m3 reduction median=61242.3 min=11297.0 max=352455.8 final_cone~7.8 deg
+one faulty position fix at 150 s (shifted east), both fix types, 20 flights: rejected
+  offset    50 m: 15/20
+  offset   200 m: 20/20
+  offset  1000 m: 20/20
+  offset  3000 m: 20/20

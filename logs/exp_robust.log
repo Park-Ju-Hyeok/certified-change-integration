@@ -1,0 +1,9 @@
+30% lost               faulty=0 rejected=0 good_fixes_rejected=0 flights_with_violation=0/20
+outage 60..240 s       faulty=0 rejected=0 good_fixes_rejected=0 flights_with_violation=0/20
+10% faulty             faulty=15 rejected=12 good_fixes_rejected=0 flights_with_violation=3/20
+30% lost + 10% faulty  faulty=9 rejected=9 good_fixes_rejected=0 flights_with_violation=0/20
+float64 vs extended precision, support sums over 300 s: max difference 4.75e-11 m
+cci_exact N=100: 0.01 s
+cci_exact N=1000: 0.20 s
+cci_exact N=4000: 1.85 s
+3-D fusion, 300 s flight, 126 directions: 0.17 s

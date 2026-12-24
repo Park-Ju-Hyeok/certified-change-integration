@@ -1,0 +1,7 @@
+exact solver vs grid LP, max difference: 0.0001 m
+containment / outer-bound violations: 0
+ALL TESTS PASSED
+
+real	0m5.811s
+user	0m4.631s
+sys	0m0.932s

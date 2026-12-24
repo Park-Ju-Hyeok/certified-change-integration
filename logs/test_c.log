@@ -1,0 +1,11 @@
+compiler gcc -O2
+primitives: 0 enclosure failures
+distance: 0 narrower than exact; max excess 5.52e-11 m; max |C - Python| 5.55e-11 m
+planar:  0 narrower than 50-digit (20 cases); max excess 6.28e-13 m; C - Python in [9.27e-12, 4.99e-11] m
+spatial: 0 narrower than 50-digit (20 cases); max excess 7.31e-13 m; C - Python in [1.17e-12, 1.05e-11] m
+orbit:   0 narrower than 50-digit; max excess 1.59e-09 m; C - Python in [8.88e-15, 1.51e-09] m
+bad input and contradictions rejected
+ALL C TESTS PASSED
+spatial 300 s, 126 directions: 1.85 s
+distance, 3001 samples: 0.48 ms
+orbit, one direction, 5554 steps: 9.7 ms

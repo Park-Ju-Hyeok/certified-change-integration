@@ -4,7 +4,7 @@
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,array,enumitem}
+\usepackage{booktabs,array,enumitem,graphicx}
 \usepackage{microtype}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
@@ -32,10 +32,11 @@ constraints on $f^{(n)}$, and the exact range of $\int f$ is given by a convex d
 problem; any multiplier yields a valid bound. For $n=1,2$ on a single panel the
 range has a closed form. We give adaptive algorithms, an application to distance
 travelled from a speed log, and numerical experiments, including cases where the
-method is much worse than standard quadrature. The ingredients are classical
+method is much worse than standard quadrature. We also report extensions to
+sets containing a position (dead reckoning with fixes, faulty fixes, wind and orbital
+motion), tested mostly on synthetic data. The ingredients are classical
 (optimal recovery, Peano kernels, B-splines, interval analysis); no claim of
-novelty is made for the individual results. The work started under the working name
-``Universal Change Calculus'' (UCC); this is not a claim of universality.
+novelty is made for the individual results.
 \end{abstract}
 
 \section{Changes and what data cannot tell}
@@ -215,6 +216,105 @@ to about $10^{-7}$. A defect found during review (the order-$n$ solver returned 
 interval for contradictory data) was fixed; failure to raise an error still does not
 prove consistency.
 
+\section{Extensions: position enclosures for navigation}\label{sec:ext}
+The speed-log idea extends from a distance range to a set containing the position. All results
+in this section assume the stated bounds on sensors and motion; if a bound is false, the guarantee
+is void. Unless said otherwise the data are \emph{synthetic}, with errors generated inside the
+assumed bounds, so an absence of violations checks the code and not the bounds. The Python code used
+for these results does not control floating-point rounding (see Section~\ref{sec:round}).
+
+\subsection{Along a path, in the plane, in space}
+With position fixes along a known path, the exact range of the position is a finite convex program
+\tagA; with a 1\,s speed log the half-width in mid-gap falls from 440\,m to 42\,m (a fix every 60\,s)
+or 17\,m (every 20\,s) \tagN. In the plane and in space, the support function in each of a finite set
+of directions $n$ is bounded by integrating the largest $v\,n\cdot u$ compatible with the speed bounds
+and with a cone of half-angle $c(t)$ around the measured direction of motion $u$ \tagA. For a gyro-propagated
+attitude, $c(t)\le c_0+bt+s\,\Theta(t)$, where $b$ bounds the bias, $s$ the scale error and $\Theta$ is the
+total angle turned. The values $b=0.10^\circ$/s and $s=1\%$ are design choices, not measured limits.
+
+\subsection{Fusion of position and attitude fixes \tagN}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+fixes every 30 s & violations & median final volume (m$^3$) & final cone\\\midrule
+none & 0 & $3.85\cdot10^{10}$ & $55^\circ$\\
+position (5\,m horizontal, 10\,m vertical) & 0 & $3.67\cdot10^{8}$ & $55^\circ$\\
+attitude ($2^\circ$) & 0 & $4.27\cdot10^{8}$ & $8^\circ$\\
+both & 0 & $1.16\cdot10^{6}$ & $8^\circ$\\\bottomrule
+\end{tabular}
+\caption{20 synthetic flights of 300\,s; volumes 30\,s after the last fix. The $2^\circ$ attitude reference is an assumption.}
+\end{table}
+\begin{figure}[h]\centering\includegraphics[width=0.9\linewidth]{figures/fusion3d_300s.png}
+\caption{Enclosures of one example flight and their volume over time.}\end{figure}
+
+\subsection{Faulty position fixes}
+A fix bounds the position; carried forward by the measured motion it gives a bound $F_j(n)$ on
+$n\cdot x(t)$.
+\begin{proposition}\label{p:vote}
+If the motion bounds are true and at most $q$ of the fixes in a window are faulty, then for every
+direction $n$ the $(q+1)$-th smallest of the values $F_j(n)$ is an upper bound of $n\cdot x(t)$.
+\end{proposition}
+\noindent\tagA\ Among the $q+1$ smallest values at least one belongs to a correct fix, and that value
+bounds $n\cdot x(t)$; the $(q+1)$-th smallest is not below it. \qed
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+faulty fixes, one every 30\,s & use every consistent fix & $q=1$, window 3 & $q=2$, window 5\\\midrule
+10\% & 3/20 & 0/20 & 0/20\\
+30\% & 8/20 & 0/20 & 0/20\\\bottomrule
+\end{tabular}
+\caption{Flights in which the true position left the set. With $q=1$ the median final volume is about 7 times larger.
+With a fix every 5\,s and 30\% faulty, $q=1$ still failed once in 20 (its assumption was exceeded).}
+\end{table}
+\noindent If several fixes in a row miss the predicted set but are consistent with each other, the method raises an
+alarm and restarts from them. A true 600\,m jump at 140\,s was flagged in 20/20 flights, at a median of 210\,s; the position
+is \emph{not} covered in between. A consistent offset (spoofing) looks the same and is then followed.
+
+\subsection{Wind, slip, thrust and orbital motion \tagN}
+Wind of at most $W$ adds $W\,dt$ to the support in every direction, and angle of attack and sideslip widen the cone.
+With wind up to 10\,m/s and slip up to $5^\circ$, ignoring these terms violated the set in about 21\% of the checks;
+including them gave no violation. Learning a constant mean wind from past fixes, with gusts of at most 2\,m/s,
+reduced the median volume by a factor 1.6 (position fixes) or 3.3 (with attitude fixes).
+
+For an unpowered or thrusting spacecraft near a circular reference orbit, the Clohessy--Wiltshire solution gives the
+support function directly. The linearisation error enters as a disturbance $4n_{\rm o}^2\rho^2/r_0$ for separations below
+$\rho$ ($n_{\rm o}$ mean motion, $r_0$ orbit radius); this estimate is not proved here. No violation occurred against nonlinear
+point-mass two-body motion, whereas straight-line motion, or ignoring the burns, was violated.
+\begin{figure}[h]\centering\includegraphics[width=0.6\linewidth]{figures/orbit_tube.png}
+\caption{Unpowered relative motion over one orbit at 400\,km.}\end{figure}
+
+\subsection{Recordings from one phone (real data) \tagN}
+Three hand rotations (10 or 11 turns) ended with attitude errors of $6.4^\circ$, $8.4^\circ$ and $7.3^\circ$, inside cones of
+$42^\circ$, $38^\circ$ and $47^\circ$; only the end pose was checked and hand alignment was not measured. For a throw,
+a walk with turns and a shake, the tilt error against gravity was below $2.8^\circ$ (heading unchecked). One throw axis
+reached $1954^\circ$/s, near an assumed $2000^\circ$/s range; treating it as clipped, the attitude is practically unknown
+until an external attitude fix arrives. 
+
+\subsection{Position checks on real recordings \tagN}
+One bus ride (305\,s) and one walk with stairs and a ramp (282\,s) were analysed with preset limits. Only some GPS
+points are used as fixes; the others are held out as a reference, which is not ground truth.
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & bus & walk\\\midrule
+held-out points inside (strict) & 99.6\% & 100\%\\
+area without gyro / with gyro, fixes every 5--30\,s & 2.3--9.6 & 1.6--1.9\\
+30\% injected faults: failed runs of 20, $q=0$ & 19 & 15\\
+30\% injected faults: failed runs of 20, $q=1$ & 2 & 0\\\bottomrule
+\end{tabular}
+\caption{A run fails if fewer than 99\% of the held-out points are inside. One recording of each kind.}
+\end{table}
+\noindent For an elevator the accelerometer alone is useless over 82\,s ($\pm131$\,m). With stop times from the
+barometer each ride is bounded to about $\pm4$ to $\pm9$\,m; this check is not independent of the barometer.
+
+\subsection{Outward rounding}\label{sec:round}
+For first-derivative bounds the enclosure uses only rational operations and can be evaluated exactly
+(\texttt{cci\_exact.py}). A separate C99 library (\texttt{c/}), without library calls or dynamic memory, computes the
+speed-log distance, the planar and spatial support values and the Clohessy--Wiltshire tube with every operation
+rounded outward, including its own square root, sine and cosine. Under IEEE~754 binary64 arithmetic and a conforming
+compiler, rounding cannot tighten these bounds; this is an argument by construction, not a formal verification.
+It never returned a narrower bound than an exact rational or 50-digit reference \tagN, and agreed with the Python
+code within $2\cdot10^{-9}$\,m. Removing the outward step was detected by the distance and orbit tests but not by the
+planar and spatial ones. Fusion with fixes, the fault-tolerant gate, wind and polytope construction are not covered.
+
 \section{Relation to prior work}
 The setting is that of optimal recovery and information-based complexity
 \cite{mrw,tw}. Envelopes for bounded $k$-th derivatives, giving pointwise bounds, are
@@ -233,7 +333,8 @@ Result & Tag & Remaining work\\\midrule
 Data limitation; H\"older worst case; monotone bound & \tagK & Precise attribution\\
 Theorem~\ref{t:main}, Corollaries, bisection, distance range & \tagA & Independent proof check, literature\\
 Experiments and tests & \tagN & Not a proof\\
-Rigorous outward rounding & \tagOpen & Not implemented\\
+Outward rounding & \tagA/\tagN & In the C core; not in fusion, gate, wind, polytope; not formally verified\\
+Navigation extensions (Section~\ref{sec:ext}) & \tagA/\tagN & More real data with ground truth, proof check\\
 Instance optimality of the adaptive methods & \tagOpen & Compare with \cite{bdk}\\
 Differentiation; automatic treatment of jumps and oscillation & \tagOpen & Not implemented\\\bottomrule
 \end{tabular}

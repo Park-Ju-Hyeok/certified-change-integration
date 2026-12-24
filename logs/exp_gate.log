@@ -1,0 +1,14 @@
+-- fix every 30 s
+10% faulty                                   unflagged violations old: 3/20 q=1,m=3: 0/20 q=2,m=5: 0/20 | final m3 1.16e+06 8.2e+06 2.26e+07
+30% lost + 10% faulty                        unflagged violations old: 0/20 q=1,m=3: 0/20 q=2,m=5: 0/20 | final m3 2e+06 1.34e+07 4.7e+07
+30% faulty                                   unflagged violations old: 8/20 q=1,m=3: 0/20 q=2,m=5: 0/20 | final m3 1.4e+06 1.09e+07 2.64e+07
+clean                                        unflagged violations old: 0/20 q=1,m=3: 0/20 q=2,m=5: 0/20 | final m3 1.16e+06 7.7e+06 2.26e+07
+true position jumps 600 m at 140 s           unflagged violations old:20/20 q=1,m=3:20/20 q=2,m=5:20/20 | final m3 1.04e+08 7.7e+06 2.26e+07 | alarms 20/20 at median 210 s
+all fixes from 150 s offset 600 m (spoof)    unflagged violations old: 0/20 q=1,m=3: 0/20 q=2,m=5: 0/20 | final m3 1.04e+08 7.7e+06 2.26e+07 | alarms 20/20 at median 210 s
+-- fix every 5 s
+10% faulty                                   unflagged violations old: 3/20 q=1,m=3: 0/20 q=2,m=5: 0/20 | final m3 3.07e+04 1.21e+05 3.12e+05
+30% lost + 10% faulty                        unflagged violations old: 2/20 q=1,m=3: 0/20 q=2,m=5: 0/20 | final m3 5.93e+04 2.18e+05 5.32e+05
+30% faulty                                   unflagged violations old: 4/20 q=1,m=3: 1/20 q=2,m=5: 0/20 | final m3 3.46e+04 2.03e+05 4.21e+05 | alarms 3/20 at median 130 s
+clean                                        unflagged violations old: 0/20 q=1,m=3: 0/20 q=2,m=5: 0/20 | final m3 2.79e+04 1.2e+05 3.12e+05
+true position jumps 600 m at 140 s           unflagged violations old:20/20 q=1,m=3:20/20 q=2,m=5:20/20 | final m3 9.12e+07 1.2e+05 3.12e+05 | alarms 20/20 at median 160 s
+all fixes from 150 s offset 600 m (spoof)    unflagged violations old: 0/20 q=1,m=3: 0/20 q=2,m=5: 0/20 | final m3 7.58e+07 1.2e+05 3.12e+05 | alarms 20/20 at median 170 s

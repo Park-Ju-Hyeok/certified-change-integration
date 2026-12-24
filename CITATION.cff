@@ -5,7 +5,7 @@ authors:
   - family-names: "Park"
     given-names: "JuHyeok"
     orcid: "https://orcid.org/0009-0003-7180-273X"
-version: "0.2.0"
+version: "0.1.0"
 date-released: 2026-12-22
 type: report
 license: MIT

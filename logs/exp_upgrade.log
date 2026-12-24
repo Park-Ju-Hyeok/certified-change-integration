@@ -1,0 +1,9 @@
+wind  attitude_fixes=False worst case 10 m/s    violations=0/7562520 rejected=0 median_volume=2.13e+09 m3
+wind  attitude_fixes=False learned steady wind  violations=0/7562520 rejected=0 median_volume=1.32e+09 m3
+wind  attitude_fixes=True  worst case 10 m/s    violations=0/7562520 rejected=0 median_volume=3.09e+08 m3
+wind  attitude_fixes=True  learned steady wind  violations=0/7562520 rejected=0 median_volume=9.41e+07 m3
+thrust violations=0/355320; burns ignored: violations=84607; volume at end 2.5e+08 m3
+clipping (synthetic, true peak <= 2600 deg/s, range 2000): violations=0, runs with suspect samples=33/50
+real throw: suspect=12 true_max=2500 deg/s fix=False final_cone=152.0 deg
+real throw: suspect=12 true_max=none fix=False final_cone=180.0 deg
+real throw: suspect=12 true_max=none fix=True final_cone=2.8 deg
