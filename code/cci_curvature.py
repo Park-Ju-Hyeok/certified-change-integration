@@ -7,6 +7,7 @@ ALL = (-math.inf, math.inf)
 
 class J:
     """Intervals for the value, first derivative and second derivative"""
+    __slots__ = ('v', 'd', 'dd')
     def __init__(s, v, d=(0., 0.), dd=(0., 0.)): s.v, s.d, s.dd = v, d, dd
     @staticmethod
     def of(o): return o if isinstance(o, J) else J((o, o))

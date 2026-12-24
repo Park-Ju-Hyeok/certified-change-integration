@@ -4,6 +4,7 @@ import heapq, math
 
 class D:
     """(value interval v, derivative / generalized-gradient interval d)"""
+    __slots__ = ('v', 'd')
     def __init__(s, v, d=(0.0, 0.0)): s.v, s.d = v, d
     @staticmethod
     def of(o): return o if isinstance(o, D) else D((o, o))
@@ -19,7 +20,9 @@ class D:
 def add(a, b): return (a[0] + b[0], a[1] + b[1])
 def neg(a): return (-a[1], -a[0])
 def mul(a, b):
-    p = [x * y for x in a for y in b]; return (min(p), max(p))
+    a0, a1 = a; b0, b1 = b
+    p = a0 * b0; q = a0 * b1; r = a1 * b0; s = a1 * b1
+    return (min(p, q, r, s), max(p, q, r, s))
 
 def isin(a):
     lo, hi = a

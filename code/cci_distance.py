@@ -19,7 +19,8 @@ def _upper(t, hi, lo_slope, hi_slope, cap):
         if hi_slope: cuts.add((cap - u[i]) / hi_slope)
         if lo_slope: cuts.add(d - (u[i+1] - cap) / lo_slope)
         c = sorted(s for s in cuts if 0 <= s <= d)
-        total += sum((b - a) * (f(a) + f(b)) / 2 for a, b in zip(c, c[1:]))
+        y = [f(s) for s in c]               # each breakpoint is evaluated once
+        total += sum([(c[j+1] - c[j]) * (y[j] + y[j+1]) / 2 for j in range(len(c) - 1)])
     return total, u
 
 def distance_bounds(t, v, brake=8.0, accel=3.0, vmax=40.0, err=0.0):

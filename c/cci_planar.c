@@ -14,7 +14,7 @@ int cci_planar(const double *t, const double *speed, const double *heading, int 
     for (i = 0; i < nphi; i++) {
         iv cp, sp;
         if (!finite_(phi[i])) return CCI_BAD_INPUT;
-        cp = cos_iv(pt(phi[i])); sp = sin_iv(pt(phi[i])); H[i] = 0;
+        cos_sin_(pt(phi[i]), &cp, &sp); H[i] = 0;
         trig[4*i] = cp.lo; trig[4*i+1] = cp.hi; trig[4*i+2] = sp.lo; trig[4*i+3] = sp.hi;
     }
     for (c = 0; c < cnt; c++) {
@@ -24,7 +24,7 @@ int cci_planar(const double *t, const double *speed, const double *heading, int 
         v.lo = max_(subd(v.lo, widen), 0); v.hi = addu(v.hi, widen);
         th = at_(t, hl, hu, k, mid, g->yaw, g->yaw, -DBL_MAX, DBL_MAX);
         lo = subd(th.lo, turn); hi = addu(th.hi, turn);
-        cl = cos_iv(pt(lo)); sl = sin_iv(pt(lo)); cu = cos_iv(pt(hi)); su = sin_iv(pt(hi));
+        cos_sin2_(pt(lo), pt(hi), &cl, &sl, &cu, &su);
         for (i = 0; i < nphi; i++) {
             iv cp = mk(trig[4*i], trig[4*i+1]), sp = mk(trig[4*i+2], trig[4*i+3]);
             double up2 = 2 * up_(PI_LO), num, a, b, best = 1;

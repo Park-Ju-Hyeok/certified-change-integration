@@ -22,8 +22,9 @@ static int setup_(const cci_orbit_cfg *g, const double *burns, int nburn, orb_ *
 }
 /* k_r = d . Phi_rr(t), k_v = d . Phi_rv(t) */
 static void kernel_(const double d[3], iv n, iv t, iv kr[3], iv kv[3]) {
-    iv nt = mul(n, t), s = sin_iv(nt), c = cos_iv(nt), one = pt(1), d0 = pt(d[0]), d1 = pt(d[1]), d2 = pt(d[2]);
-    iv sn = divi(s, n), cn = divi(mul(pt(2), sub(one, c)), n);
+    iv nt = mul(n, t), s, c, one = pt(1), d0 = pt(d[0]), d1 = pt(d[1]), d2 = pt(d[2]);
+    iv sn, cn;
+    cos_sin_(nt, &c, &s); sn = divi(s, n); cn = divi(mul(pt(2), sub(one, c)), n);
     if (kr) {
         kr[0] = add(mul(d0, sub(pt(4), mul(pt(3), c))), mul(d1, mul(pt(6), sub(s, nt))));
         kr[1] = d1; kr[2] = mul(d2, c);
@@ -37,7 +38,7 @@ static iv psi_(const double d[3], const double *u, iv n, iv tau) {
     iv s, c, nt, n2 = mul(n, n), p, q, z, t2, out;
     if (tau.hi <= 0) return pt(0);
     if (tau.lo < 0) tau.lo = 0;
-    nt = mul(n, tau); s = sin_iv(nt); c = cos_iv(nt);
+    nt = mul(n, tau); cos_sin_(nt, &c, &s);
     p = divi(sub(pt(1), c), n2);                                     /* xx and zz */
     q = divi(mul(pt(2), sub(nt, s)), n2);                            /* xy, yx = -xy */
     t2 = mul(tau, tau);

@@ -13,23 +13,37 @@ from scipy.sparse import csr_matrix
 
 def _envelope(v0, v1, d, accel, brake, cap, upper):
     """Integral of the extreme speed curve between two node speeds, and its gradient in (v0, v1)."""
+    # three lines c + m*s: a constant, one anchored at v0, one anchored at v1
     if upper:   # min(cap, v0 + accel*s, v1 + brake*(d-s))
-        lines = [(cap, 0.0, None), (v0, accel, 0), (v1 + brake*d, -brake, 1)]; pick = min
+        c0, c1, m1, c2, m2 = cap, v0, accel, v1 + brake*d, -brake
     else:       # max(0, v0 - brake*s, v1 - accel*(d-s))
-        lines = [(0.0, 0.0, None), (v0, -brake, 0), (v1 - accel*d, accel, 1)]; pick = max
-    cuts = {0.0, d}
-    for i, (c, m, _) in enumerate(lines):
-        for c2, m2, _ in lines[i+1:]:
-            if m != m2:
-                s = (c2 - c) / (m - m2)
-                if 0 < s < d: cuts.add(s)
-    cuts = sorted(cuts); area = 0.0; grad = [0.0, 0.0]
-    for a, b in zip(cuts, cuts[1:]):
-        s = (a + b) / 2
-        c, m, who = pick(lines, key=lambda l: l[0] + l[1]*s)
-        area += (c + m*s) * (b - a)
-        if who is not None: grad[who] += b - a
-    return area, grad
+        c0, c1, m1, c2, m2 = 0.0, v0, -brake, v1 - accel*d, accel
+    cuts = [0.0, d]
+    if m1 != 0.0:
+        s = (c1 - c0) / (0.0 - m1)
+        if 0 < s < d and s not in cuts: cuts.append(s)
+    if m2 != 0.0:
+        s = (c2 - c0) / (0.0 - m2)
+        if 0 < s < d and s not in cuts: cuts.append(s)
+    if m1 != m2:
+        s = (c2 - c1) / (m1 - m2)
+        if 0 < s < d and s not in cuts: cuts.append(s)
+    cuts.sort(); area = 0.0; g0 = g1 = 0.0
+    a = cuts[0]
+    for b in cuts[1:]:
+        s = (a + b) / 2; w = b - a
+        best = c0 + 0.0*s; who = 0; p = c1 + m1*s; q = c2 + m2*s
+        if upper:
+            if p < best: best, who = p, 1
+            if q < best: best, who = q, 2
+        else:
+            if p > best: best, who = p, 1
+            if q > best: best, who = q, 2
+        area += best * w
+        if who == 1: g0 += w
+        elif who == 2: g1 += w
+        a = b
+    return area, [g0, g1]
 
 class Fusion:
     def __init__(self, t, speed, fixes=(), accel=3.0, brake=8.0, vmax=40.0, err=0.3):
@@ -59,20 +73,23 @@ class Fusion:
         n = self.n; accel, brake, _ = self.par
         bounds = self.vb + [(None if np.isinf(a) else a, None if np.isinf(b) else b) for a, b in self.sb]
         obj = np.zeros(2*n); obj[n + k] = -sense
+        rows, cols, val, rhs = [], [], [], []
+        def add(entries, r):
+            for c, x in entries: rows.append(len(rhs)); cols.append(c); val.append(x)
+            rhs.append(r)
+        for i, d in enumerate(self.d):            # acceleration limits: built once
+            add([(i+1, 1), (i, -1)], accel*d); add([(i, 1), (i+1, -1)], brake*d)
+        done = 0
         for _ in range(max_iter):
-            rows, cols, val, rhs = [], [], [], []
-            def add(entries, r):
-                for c, x in entries: rows.append(len(rhs)); cols.append(c); val.append(x)
-                rhs.append(r)
-            for i, d in enumerate(self.d):
-                add([(i+1, 1), (i, -1)], accel*d); add([(i, 1), (i+1, -1)], brake*d)
-            for i, sg, g0, g1, r in self.cuts:
-                add([(n+i+1, sg), (n+i, -sg), (i, -g0), (i+1, -g1)], r)
+            for i, sg, g0, g1, r in self.cuts[done:]:    # only the cuts that are new
+                row = len(rhs); rows += (row, row, row, row); cols += (n+i+1, n+i, i, i+1)
+                val += (sg, -sg, -g0, -g1); rhs.append(r)
+            done = len(self.cuts)
             res = linprog(obj, A_ub=csr_matrix((val, (rows, cols)), shape=(len(rhs), 2*n)),
                           b_ub=rhs, bounds=bounds, method="highs")
             if res.status == 2: raise ValueError("data contradict the assumed limits")
             if res.status != 0: raise RuntimeError(res.message)
-            v, s = res.x[:n], res.x[n:]; worst = 0.0
+            x = res.x.tolist(); v, s = x[:n], x[n:]; worst = 0.0
             for i, d in enumerate(self.d):
                 D = s[i+1] - s[i]
                 for upper in (True, False):

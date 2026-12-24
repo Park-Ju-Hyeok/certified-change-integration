@@ -1,5 +1,7 @@
 CC ?= gcc
-CFLAGS = -std=c99 -O2 -ffreestanding -ffp-contract=off -fno-fast-math -fno-builtin -Wall -Wextra -pedantic -Werror -fPIC
+# optional: make ARCH=-march=native  (faster on this machine, not portable)
+ARCH ?=
+CFLAGS = -std=c99 -O3 $(ARCH) -ffreestanding -ffp-contract=off -fno-fast-math -fno-builtin -Wall -Wextra -pedantic -Werror -fPIC
 SRC = cci_distance.c cci_planar.c cci_spatial.c cci_orbit.c
 OBJ = $(SRC:.c=.o)
 all: libcci_cert.a libcci_cert.so

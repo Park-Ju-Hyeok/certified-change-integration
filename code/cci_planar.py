@@ -13,13 +13,16 @@ from scipy.spatial import ConvexHull, HalfspaceIntersection
 
 def envelope(t, y, err, rise, fall, tq, lo_cap=-np.inf, hi_cap=np.inf):
     """Smallest and largest rate-limited functions compatible with the readings, evaluated at tq."""
-    hi = np.minimum(y + err, hi_cap); lo = np.maximum(y - err, lo_cap)
+    # the recursions run on Python floats: same arithmetic as NumPy scalars, several times faster
+    hi = np.minimum(y + err, hi_cap).tolist(); lo = np.maximum(y - err, lo_cap).tolist()
+    d = np.diff(t).tolist(); rise, fall = float(rise), float(fall)
     for i in range(1, len(t)):
-        d = t[i] - t[i-1]
-        hi[i] = min(hi[i], hi[i-1] + rise*d); lo[i] = max(lo[i], lo[i-1] - fall*d)
+        h = d[i-1]
+        hi[i] = min(hi[i], hi[i-1] + rise*h); lo[i] = max(lo[i], lo[i-1] - fall*h)
     for i in range(len(t)-2, -1, -1):
-        d = t[i+1] - t[i]
-        hi[i] = min(hi[i], hi[i+1] + fall*d); lo[i] = max(lo[i], lo[i+1] - rise*d)
+        h = d[i]
+        hi[i] = min(hi[i], hi[i+1] + fall*h); lo[i] = max(lo[i], lo[i+1] - rise*h)
+    hi, lo = np.array(hi), np.array(lo)
     if np.any(lo > hi + 1e-9): raise ValueError("data contradict the assumed limits")
     k = np.clip(np.searchsorted(t, tq, side="right") - 1, 0, len(t)-2)
     a, b = tq - t[k], t[k+1] - tq
@@ -56,17 +59,20 @@ class Planar:
 
     def inner(self, directions=32):
         """End points of admissible trajectories that push toward each direction."""
-        accel, brake, yaw = self.par; d = self.dt; ends = []
+        accel, brake, yaw = self.par; d = self.dt
+        P = (2*np.pi*np.arange(directions)/directions)[:, None]
         def limit(target, L, U, rise, fall):
-            out = np.empty_like(target); x = min(max(target[0], L[0]), U[0])
-            for i in range(len(target)):
-                x = min(max(target[i], x - fall*d), x + rise*d)
-                x = min(max(x, L[i]), U[i]); out[i] = x
-            return out
-        for p in 2*np.pi*np.arange(directions)/directions:
-            mid = (self.hL + self.hU)/2
-            near = p + 2*np.pi*np.round((mid - p)/(2*np.pi))
-            th = limit(near, self.hL, self.hU, yaw, yaw)
-            v = limit(np.where(np.cos(th - p) >= 0, self.vU, self.vL), self.vL, self.vU, accel, brake)
-            ends.append((np.sum(v*np.cos(th))*d, np.sum(v*np.sin(th))*d))
+            """Rate-limited pursuit of target[direction, time]; all directions advance together."""
+            cols = np.ascontiguousarray(target.T); out = np.empty_like(cols)
+            up, down = rise*d, fall*d
+            x = np.minimum(np.maximum(cols[0], L[0]), U[0])
+            for i in range(len(cols)):
+                x = np.minimum(np.maximum(cols[i], x - down), x + up)
+                x = np.minimum(np.maximum(x, L[i]), U[i]); out[i] = x
+            return np.ascontiguousarray(out.T)
+        mid = (self.hL + self.hU)/2
+        near = P + 2*np.pi*np.round((mid - P)/(2*np.pi))
+        th = limit(near, self.hL, self.hU, yaw, yaw)
+        v = limit(np.where(np.cos(th - P) >= 0, self.vU, self.vL), self.vL, self.vU, accel, brake)
+        ends = [(np.sum(vj*np.cos(tj))*d, np.sum(vj*np.sin(tj))*d) for vj, tj in zip(v, th)]
         return ConvexHull(np.array(ends))
