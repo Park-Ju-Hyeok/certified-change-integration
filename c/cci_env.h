@@ -2,7 +2,7 @@
 #ifndef CCI_ENV_H
 #define CCI_ENV_H
 #include "cci_iv.h"
-#include "cci_cert.h"
+#include "cci_stream.h"
 
 static inline int times_ok_(const double *t, int n) {
     int i;
@@ -50,5 +50,24 @@ static inline int cells_(const double *t, int n, double dt, long *count, iv *wid
 static inline double accumulate_(double H, double factor, iv speed, iv width) {
     double p = mulu(factor >= 0 ? speed.hi : speed.lo, factor);
     return addu(H, mulu(p, p >= 0 ? width.hi : width.lo));
+}
+
+/* ---- shared by the streaming engines ---- */
+/* one step of the forward (causal) envelope; t0 -> t1 */
+static inline int forward_(double t0, double t1, double lo0, double hi0, double y, double err, double rise,
+                           double fall, double lo_cap, double hi_cap, double *lo, double *hi) {
+    double d = subu(t1, t0);
+    *hi = min_(min_(addu(y, err), hi_cap), addu(hi0, mulu(rise, d)));
+    *lo = max_(max_(subd(y, err), lo_cap), subd(lo0, mulu(fall, d)));
+    return *lo > *hi + 1e-9 ? CCI_CONTRADICTION : CCI_OK;
+}
+/* split [t0, t1] into at most CCI_STREAM_CELLS cells of length about dt or less */
+static inline int step_cells_(double t0, double t1, double dt, int *count, iv *width) {
+    double q = (t1 - t0) / dt; int n;
+    if (!finite_(t1 - t0)) return CCI_BAD_INPUT;
+    if (!(q < CCI_STREAM_CELLS)) n = CCI_STREAM_CELLS;
+    else { n = (int)q; if (n < q) n++; if (n < 1) n = 1; }
+    *count = n; *width = divi(sub(pt(t1), pt(t0)), pt((double)n));
+    return CCI_OK;
 }
 #endif

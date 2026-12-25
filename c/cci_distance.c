@@ -1,4 +1,4 @@
-#include "cci_cert.h"
+#include "cci_stream.h"
 #include "cci_iv.h"
 
 /* Upper bound of the integral of the largest function with slope in [-fall, rise], 0 <= f <= cap,
@@ -57,5 +57,38 @@ int cci_distance(const double *t, const double *v, int n, double brake, double a
     *hi = up;
     *lo = subd(muld(vmax, subd(t[n-1], t[0])), rest);
     if (*lo < 0) *lo = 0;
+    return CCI_OK;
+}
+
+int cci_distance_init(cci_distance_state *s, double brake, double accel, double vmax, double err,
+                      double t, double v) {
+    double u, w;
+    s->status = CCI_BAD_INPUT;
+    if (!(brake >= 0 && accel >= 0 && err >= 0 && vmax >= 0) || !finite_(brake + accel + err + vmax)
+        || !finite_(t) || !finite_(v)) return CCI_BAD_INPUT;
+    u = addu(v, err); w = subu(vmax, subd(v, err));
+    if (u < 0 || w < 0) return s->status = CCI_CONTRADICTION;
+    u = min_(u, vmax); w = min_(w, vmax);
+    if (u < subd(vmax, w) - 1e-9) return s->status = CCI_CONTRADICTION;
+    s->brake = brake; s->accel = accel; s->vmax = vmax; s->err = err;
+    s->t0 = t; s->t = t; s->u = u; s->w = w; s->total = 0; s->rest = 0; s->lo = 0; s->hi = 0;
+    return s->status = CCI_OK;
+}
+
+int cci_distance_step(cci_distance_state *s, double t, double v) {
+    double tt[2], u[2], w[2], up, rest, lo;
+    if (s->status != CCI_OK) return s->status;
+    if (!finite_(t) || !finite_(v) || !(t > s->t) || !finite_(t - s->t0)) return CCI_BAD_INPUT;
+    tt[0] = s->t; tt[1] = t; u[0] = s->u; w[0] = s->w;
+    u[1] = addu(v, s->err); w[1] = subu(s->vmax, subd(v, s->err));
+    if (u[1] < 0 || w[1] < 0) return s->status = CCI_CONTRADICTION;
+    /* two nodes: upper_ propagates forward (and one step back, which only affects this interval) */
+    up = upper_(tt, 2, u, s->brake, s->accel, s->vmax);
+    rest = upper_(tt, 2, w, s->accel, s->brake, s->vmax);
+    if (u[1] < subd(s->vmax, w[1]) - 1e-9 || u[0] < subd(s->vmax, w[0]) - 1e-9) return s->status = CCI_CONTRADICTION;
+    s->total = addu(s->total, up); s->rest = addu(s->rest, rest);
+    s->t = t; s->u = u[1]; s->w = w[1];
+    lo = subd(muld(s->vmax, subd(t, s->t0)), s->rest);
+    s->lo = lo < 0 ? 0 : lo; s->hi = s->total;
     return CCI_OK;
 }

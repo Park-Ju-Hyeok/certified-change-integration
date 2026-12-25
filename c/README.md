@@ -9,6 +9,20 @@ with verified bounds. Given IEEE 754 binary64 round-to-nearest, no flush-to-zero
 rounding cannot make a returned bound tighter than the stated formula. This is an argument by construction, **not a formal
 verification**, and it does not make any sensor or motion assumption true. The orbit linearisation term is an unproved estimate.
 
+## Streaming (cci_stream.h)
+`init` with the first sample, then `step` once per sample. `H` (or `lo`, `hi`) holds at the time of the last
+accepted sample. See the header for return codes and the latching rule.
+
+- Causal: later readings are not propagated backwards, so bounds are in general looser than batch bounds.
+- Work per step is bounded by CCI_STREAM_CELLS x directions (orbit: directions x burns).
+- Orbit: the burn-error convolution is replaced by sliding-window sums, O(1) per step.
+  Burns must be known at `init`. The separation check of `cci_orbit_check` runs inside every step.
+- State sizes with the default macros: distance 104 B, planar 6 KB, spatial 13 KB, orbit 33 KB.
+- The target needs IEEE doubles with subnormals (no flush-to-zero).
+- Not measured on a microcontroller. Cortex-M4/M7 builds use software double arithmetic here.
+
+Test: `make check-stream`.
+
 ## Speed and stack
 `cci_spatial` processes blocks of 32 cells x 32 directions held on the stack (about 6 KB with gcc -O3).
 On a small target, build with `-DCCI_CELLS=4 -DCCI_DIRS=4` to use less stack; results are identical, only slower.
