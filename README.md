@@ -1,17 +1,22 @@
 # Certified Integration from Finite Changes and Derivative Bounds
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25601331.svg)](https://doi.org/10.5281/zenodo.25601331)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25623803.svg)](https://doi.org/10.5281/zenodo.25623803)
 
 *Guaranteed integral enclosures from function samples and derivative certificates, with a speed-log distance tool.*
 
 **Author:** Park JuHyeok ([ORCID 0009-0003-7180-273X](https://orcid.org/0009-0003-7180-273X))  
-**Status:** working draft · v1.0.0 (2026-12-24) · first version 2026-12-22 · not peer reviewed  
+**Status:** working draft · v1.1.0 (2026-12-25) · first version 2026-12-22 · not peer reviewed  
 **Paper:** [`paper/main.pdf`](paper/main.pdf) (source: [`paper/main.tex`](paper/main.tex))
 
 ## Abstract
 
 Finitely many function values do not determine an integral. This project combines the observed **changes** of a function with a **certificate** (a condition on the function that is assumed or proved) and returns an interval that contains the true value.
 If the certificate is false, the guarantee is void.
+
+## New in v1.1.0
+
+- **Faster C99 core and Python loops.** Batch results were bit-identical to v1.0.0 in differential tests. `cci_spatial` now uses about 6 KB of stack (see [`c/README.md`](c/README.md)).
+- **Streaming API** ([`c/cci_stream.h`](c/cci_stream.h)): `init`/`step` for distance, planar, spatial and orbit. It is causal, so bounds are in general looser than batch bounds. Not yet run or timed on a microcontroller. Test with `make -C c check-stream`.
 
 ## Main results
 
@@ -72,7 +77,7 @@ The methods use more information (the formula, via interval differentiation) tha
 
 ```
 paper/main.tex, main.pdf     paper
-c/                           C99 core with outward rounding (no libc/libm, no dynamic memory)
+c/                           C99 core with outward rounding, batch and streaming (no libc/libm, no dynamic memory)
 code/cci_engine.py           slope-certified adaptive integration
 code/cci_curvature.py        curvature-certified adaptive integration
 code/cci_general.py          global order-n enclosure
@@ -117,11 +122,11 @@ python3 code/cci_distance.py log.csv --brake 8 --accel 3 --vmax 40 --err 0.3
 
 ## Citation
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25601331.svg)](https://doi.org/10.5281/zenodo.25601331)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25623803.svg)](https://doi.org/10.5281/zenodo.25623803)
 
 See also [`CITATION.cff`](CITATION.cff):
 
-> Park JuHyeok. *Certified Integration from Finite Changes and Derivative Bounds* (v1.0.0, working draft). 2026. https://doi.org/10.5281/zenodo.25601331
+> Park JuHyeok. *Certified Integration from Finite Changes and Derivative Bounds* (v1.1.0, working draft). 2026. https://doi.org/10.5281/zenodo.25623803
 
 ## AI-assistance statement
 

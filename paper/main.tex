@@ -18,8 +18,8 @@
 
 \title{Certified Integration\\ from Finite Changes and Derivative Bounds}
 \author{Park JuHyeok\\[2pt]\small ORCID: \href{https://orcid.org/0009-0003-7180-273X}{0009-0003-7180-273X}}
-\date{Version 1.0.0, December 24, 2026\\[2pt]\small Working draft, not peer reviewed --- see Section~\ref{sec:status}\\[2pt]
-\small DOI: \href{https://doi.org/10.5281/zenodo.25601331}{10.5281/zenodo.25601331}}
+\date{Version 1.1.0, December 25, 2026\\[2pt]\small Working draft, not peer reviewed --- see Section~\ref{sec:status}\\[2pt]
+\small DOI: \href{https://doi.org/10.5281/zenodo.25623803}{10.5281/zenodo.25623803}}
 
 \begin{document}
 \maketitle
@@ -314,6 +314,12 @@ compiler, rounding cannot tighten these bounds; this is an argument by construct
 It never returned a narrower bound than an exact rational or 50-digit reference \tagN, and agreed with the Python
 code within $2\cdot10^{-9}$\,m. Removing the outward step was detected by the distance and orbit tests but not by the
 planar and spatial ones. Fusion with fixes, the fault-tolerant gate, wind and polytope construction are not covered.
+
+Version 1.1.0 adds a streaming interface (\texttt{cci\_stream.h}) that takes one sample at a time. It uses only the
+samples received so far, so its bounds are in general looser than the batch bounds. For the orbit tube, the sum over
+past burn errors is kept as sliding-window sums. Simulated trajectories obeying the assumed limits stayed inside the
+streamed distance, planar and spatial bounds, and the streamed orbit values agreed with the batch values up to
+rounding \tagN. It has not been run on a microcontroller.
 
 \section{Relation to prior work}
 The setting is that of optimal recovery and information-based complexity

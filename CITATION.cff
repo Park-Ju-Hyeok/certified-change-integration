@@ -5,9 +5,9 @@ authors:
   - family-names: "Park"
     given-names: "JuHyeok"
     orcid: "https://orcid.org/0009-0003-7180-273X"
-version: "1.0.0"
-date-released: 2026-12-24
+version: "1.1.0"
+date-released: 2026-12-25
 type: report
 license: MIT
-doi: 10.5281/zenodo.25601331
+doi: 10.5281/zenodo.25623803
 # Add the repository URL after publishing.
